@@ -1,0 +1,11 @@
+.env
+.env.local
+.env.development
+.env.test
+.env.production
+node_modules
+.next
+scratch
+.git
+.snowflake
+.v0-trash
