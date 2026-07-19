@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import { authClient } from '@/lib/auth-client'
 import Link from 'next/link'
 import { Navigation } from '@/components/navigation'
+import { useTheme } from '@/components/theme-provider'
 import {
   Clock,
   CheckSquare,
@@ -39,6 +40,10 @@ const priorityBar: Record<string, string> = {
 
 export default function Dashboard() {
   const router = useRouter()
+  const { accentColor } = useTheme()
+  const activeColor = accentColor || '#f26522'
+  const accentGradient = `linear-gradient(135deg, ${activeColor} 0%, ${activeColor}dd 100%)`
+
   const [session,    setSession]    = useState<any>(null)
   const [stats,      setStats]      = useState({ totalSessions: 0, totalFocusHours: 0, currentStreak: 0, longestStreak: 0 })
   const [tasks,      setTasks]      = useState<any[]>([])
@@ -81,9 +86,6 @@ export default function Dashboard() {
     init()
   }, [router])
 
-
-
-
   if (loading) return null
 
   const firstName  = (session?.user?.name || 'Focus User').split(' ')[0]
@@ -95,7 +97,7 @@ export default function Dashboard() {
   const greetingEmoji = londonHour < 12 ? '🌤️' : londonHour < 17 ? '⚡' : '🌙'
 
   return (
-    <div className="min-h-screen bg-transparent text-gray-900" style={{ display: 'block' }}>
+    <div className="min-h-screen bg-transparent text-gray-900 dark:text-white" style={{ display: 'block' }}>
       <Navigation />
 
       <main className="md:pl-64 md:pr-6 pt-6 pb-32 md:pb-8 w-full px-4 md:px-0">
@@ -105,24 +107,24 @@ export default function Dashboard() {
 
           {/* Welcome card */}
           <div className="liquid-glass rounded-3xl p-8 md:col-span-2 flex flex-col justify-between min-h-[200px] relative overflow-hidden">
-            {/* Subtle decorative gradient blob */}
+            {/* Decorative gradient blob */}
             <div
-              className="absolute -top-12 -right-12 w-48 h-48 rounded-full pointer-events-none"
-              style={{ background: 'radial-gradient(circle, rgba(242,101,34,0.08) 0%, transparent 70%)' }}
+              className="absolute -top-12 -right-12 w-48 h-48 rounded-full pointer-events-none opacity-20"
+              style={{ background: `radial-gradient(circle, ${activeColor} 0%, transparent 70%)` }}
               aria-hidden="true"
             />
 
             <div className="relative z-10">
               <div className="flex items-center gap-2 mb-3">
                 <Sparkles className="w-4 h-4 text-amber-500" aria-hidden="true" />
-                <span className="text-xs font-bold text-amber-600 tracking-wide">Pro Workspace</span>
+                <span className="text-xs font-bold text-amber-600 dark:text-amber-400 tracking-wide">Pro Workspace</span>
               </div>
-              <h1 className="text-3xl sm:text-4xl font-black text-gray-900 tracking-tight leading-tight">
+              <h1 className="text-3xl sm:text-4xl font-black text-gray-900 dark:text-white tracking-tight leading-tight">
                 {greeting}, {firstName}! {greetingEmoji}
               </h1>
-              <p className="text-sm text-gray-500 mt-3 leading-relaxed max-w-md">
+              <p className="text-sm text-gray-500 dark:text-gray-400 mt-3 leading-relaxed max-w-md">
                 {pending.length > 0
-                  ? <>You have <strong className="text-gray-800 font-bold">{pending.length} task{pending.length > 1 ? 's' : ''}</strong> pending today. Pick one and get into flow. 🎯</>
+                  ? <>You have <strong className="text-gray-800 dark:text-gray-200 font-bold">{pending.length} task{pending.length > 1 ? 's' : ''}</strong> pending today. Pick one and get into flow. 🎯</>
                   : "All tasks complete — you're on fire today. Start a deep work session! 🔥"}
               </p>
             </div>
@@ -130,8 +132,8 @@ export default function Dashboard() {
             <div className="relative z-10 flex items-center gap-3 mt-8 flex-wrap">
               <Link
                 href="/focus"
-                className="inline-flex items-center gap-2.5 text-white rounded-2xl px-6 py-3.5 text-sm font-bold transition-all duration-200 hover:scale-[1.03] active:scale-[0.97] shadow-md shadow-orange-200/50 min-h-[48px]"
-                style={{ background: 'linear-gradient(135deg, #f26522 0%, #ff8c52 100%)' }}
+                className="inline-flex items-center gap-2.5 text-white rounded-2xl px-6 py-3.5 text-sm font-bold transition-all duration-200 hover:scale-[1.03] active:scale-[0.97] shadow-md min-h-[48px]"
+                style={{ background: accentGradient }}
               >
                 <Play className="w-4 h-4 shrink-0" fill="white" aria-hidden="true" />
                 Start Focus Session

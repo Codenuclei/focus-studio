@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { authClient } from '@/lib/auth-client'
 import { Navigation } from '@/components/navigation'
+import { useTheme } from '@/components/theme-provider'
 import {
   Plus, Trash2, Check, CheckSquare,
   Target, Clock, Flame, ArrowRight,
@@ -26,6 +27,10 @@ type Filter   = 'all' | 'pending' | 'done'
 
 export default function Tasks() {
   const router = useRouter()
+  const { accentColor } = useTheme()
+  const activeColor = accentColor || '#f26522'
+  const accentGradient = `linear-gradient(135deg, ${activeColor} 0%, ${activeColor}dd 100%)`
+
   const [tasks,       setTasks]       = useState<any[]>([])
   const [newTask,     setNewTask]     = useState('')
   const [newPriority, setNewPriority] = useState<Priority>('medium')

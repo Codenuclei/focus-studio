@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Focus Studio - Product Presentation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            focus: {
+              orange: '#F26522',
+              orangeDark: '#D94E0F',
+              orangeLight: '#FFEDD5',
+              dark: '#0B0F19',
+              card: 'rgba(21, 29, 48, 0.65)',
+              border: 'rgba(242, 101, 34, 0.18)'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #0B0F19;
+    }
+    .slide {
+      display: none;
+    }
+    .slide.active {
+      display: flex;
+      animation: slideIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(30px) scale(0.98); }
+      to { opacity: 1; transform: translateX(0) scale(1); }
+    }
+    .liquid-glass {
+      background: rgba(21, 29, 48, 0.45);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(242, 101, 34, 0.15);
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    }
+    .text-glow {
+      text-shadow: 0 0 12px rgba(242, 101, 34, 0.5);
+    }
+    .glow-blob {
+      filter: blur(130px);
+    }
+    .dither-pattern {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Ccircle cx='1' cy='1' r='0.8' fill='%23f26522' fill-opacity='0.25'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+    }
+  </style>
+</head>
+<body class="text-slate-200 min-h-screen flex flex-col justify-between overflow-hidden relative select-none">
+  <!-- Glowing Background Blobs -->
+  <div class="absolute w-[450px] h-[450px] rounded-full bg-focus-orange/10 glow-blob -top-20 -left-20 pointer-events-none transition-all duration-1000" id="blob-1"></div>
+  <div class="absolute w-[500px] h-[500px] rounded-full bg-indigo-500/5 glow-blob -bottom-40 -right-20 pointer-events-none transition-all duration-1000" id="blob-2"></div>
+
+  <!-- Header -->
+  <header class="w-full z-20 px-8 py-4 flex justify-between items-center border-b border-slate-800/40 liquid-glass">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background: linear-gradient(135deg, #f26522 0%, #ff8c52 100%)">
+        <span class="text-white font-extrabold text-sm">⚡</span>
+      </div>
+      <span class="text-xl font-extrabold text-white tracking-tight">Focus Studio</span>
+      <span class="text-xs uppercase tracking-widest text-slate-400 font-semibold border-l border-slate-700 pl-3">WORKSPACE DECK</span>
+    </div>
+    <div class="flex items-center gap-6">
+      <div class="text-xs text-slate-400 font-semibold uppercase tracking-wider" id="slide-number">Slide 1 / 8</div>
+    </div>
+  </header>
+
+  <!-- Main Slide Canvas -->
+  <main class="flex-1 w-full max-w-6xl mx-auto p-6 md:p-10 flex flex-col justify-center items-center z-10 relative overflow-y-auto">
+    
+    <!-- Slide 1: Welcome / Title -->
+    <div class="slide active flex-col items-center justify-center text-center max-w-4xl">
+      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-focus-orange/10 border border-focus-orange/20 text-focus-orange text-xs font-bold tracking-wider uppercase mb-6">
+        <span>✨ Pro Workspace Presentation</span>
+      </div>
+      <h1 class="text-6xl md:text-7xl font-black text-white mb-4 tracking-tight leading-none">
+        Focus <span class="text-focus-orange text-glow">Studio</span>
+      </h1>
+      <p class="text-xl md:text-2xl text-slate-300 font-medium max-w-2xl mb-10 leading-relaxed">
+        A deep-work workspace designed to eliminate cognitive friction and help developers enter the flow state.
+      </p>
+      <button onclick="nextSlide()" class="group flex items-center gap-3 bg-focus-orange hover:bg-focus-orangeDark text-white px-8 py-4 rounded-full text-lg font-bold shadow-lg shadow-focus-orange/20 transition-all duration-300 transform hover:scale-[1.03]">
+        Enter Presentation
+        <span class="group-hover:translate-x-1 transition-transform">→</span>
+      </button>
+    </div>
+
+    <!-- Slide 2: Problem Statement -->
+    <div class="slide flex-col w-full max-w-4xl">
+      <h2 class="text-3xl font-extrabold text-white mb-2 tracking-tight">The Distraction Epidemic</h2>
+      <p class="text-sm text-slate-400 mb-8 border-l-4 border-focus-orange pl-3">Why traditional productivity methods are failing</p>
+      
+      <div class="grid md:grid-cols-2 gap-6 mb-8">
+        <div class="liquid-glass p-6 rounded-2xl">
+          <div class="w-10 h-10 bg-red-500/20 text-red-400 rounded-lg flex items-center justify-center font-bold text-lg mb-4">🔕</div>
+          <h3 class="text-lg font-bold text-slate-100 mb-2">Cognitive Fragmentation</h3>
+          <p class="text-slate-300 text-sm leading-relaxed">Constant Slack alerts, email alerts, and phone push notifications cause focus breaks. Research shows it takes an average of 23 minutes to return to a task after interruption.</p>
+        </div>
+        <div class="liquid-glass p-6 rounded-2xl">
+          <div class="w-10 h-10 bg-amber-500/20 text-amber-400 rounded-lg flex items-center justify-center font-bold text-lg mb-4">🔄</div>
+          <h3 class="text-lg font-bold text-slate-100 mb-2">Application Overhead</h3>
+          <p class="text-slate-300 text-sm leading-relaxed">Switching between isolated task managers, browser clocks, spreadsheets, and sound player tabs creates friction, resulting in context-switching fatigue.</p>
+        </div>
+      </div>
+      <div class="liquid-glass p-5 rounded-2xl border-l-4 border-l-focus-orange flex items-center gap-4">
+        <span class="text-2xl">💡</span>
+        <p class="text-slate-200 text-sm font-medium">Focus Studio integrates high-performance timers, contextual lists, streaks, and analytics into one unified glassmorphic panel to shield developers from daily visual clutter.</p>
+      </div>
+    </div>
+
+    <!-- Slide 3: Product Vision & Key Features -->
+    <div class="slide flex-col w-full max-w-4xl">
+      <h2 class="text-3xl font-extrabold text-white mb-2 tracking-tight">Focus Studio System</h2>
+      <p class="text-sm text-slate-400 mb-8 border-l-4 border-focus-orange pl-3">Four unified pillars of deep work</p>
+      
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="liquid-glass p-6 rounded-xl flex gap-4">
+          <div class="text-3xl">🎛️</div>
+          <div>
+            <h4 class="font-bold text-slate-100 text-sm uppercase tracking-wide">Interactive Dashboard</h4>
+            <p class="text-slate-300 text-xs mt-1.5 leading-relaxed">Live synchronized clocks (GMT & local), daily streaks, progress completion cards, and shortcuts to quickly launch tasks.</p>
+          </div>
+        </div>
+        <div class="slide-block liquid-glass p-6 rounded-xl flex gap-4">
+          <div class="text-3xl">🧘</div>
+          <div>
+            <h4 class="font-bold text-slate-100 text-sm uppercase tracking-wide">Immersive Focus Timer</h4>
+            <p class="text-slate-300 text-xs mt-1.5 leading-relaxed">Distraction-free fullscreen mode, custom Web Audio oscillator alerts, and pulsing background canvas modules to keep your mind centered.</p>
+          </div>
+        </div>
+        <div class="liquid-glass p-6 rounded-xl flex gap-4">
+          <div class="text-3xl">🎯</div>
+          <div>
+            <h4 class="font-bold text-slate-100 text-sm uppercase tracking-wide">Contextual Task Manager</h4>
+            <p class="text-slate-300 text-xs mt-1.5 leading-relaxed">High, medium, and low priority tags, real-time completion bar, and quick-start play buttons to feed tasks directly into timers.</p>
+          </div>
+        </div>
+        <div class="liquid-glass p-6 rounded-xl flex gap-4">
+          <div class="text-3xl">📊</div>
+          <div>
+            <h4 class="font-bold text-slate-100 text-sm uppercase tracking-wide">Productivity Analytics</h4>
+            <p class="text-slate-300 text-xs mt-1.5 leading-relaxed">Aggregated focus sessions, daily logs, total hours, streak records, and a spreadsheet data exporter.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 4: UX & Liquid Glass Aesthetics -->
+    <div class="slide flex-col w-full max-w-4xl">
+      <h2 class="text-3xl font-extrabold text-white mb-2 tracking-tight">Liquid Glass Design System</h2>
+      <p class="text-sm text-slate-400 mb-6 border-l-4 border-focus-orange pl-3">Aesthetic details designed to foster flow state</p>
+      
+      <div class="grid md:grid-cols-3 gap-5 items-stretch">
+        <div class="liquid-glass p-5 rounded-2xl flex flex-col justify-between">
+          <div>
+            <span class="text-xs uppercase tracking-widest text-focus-orange font-bold">Refraction</span>
+            <h4 class="font-bold text-slate-100 text-base mt-2 mb-3">Glassmorphic Cards</h4>
+          </div>
+          <p class="text-slate-300 text-xs leading-relaxed">Uses 16px backdrop-blurs, soft white translucent borders, and deep drop-shadows to simulate depth and float overlay structures above background grids.</p>
+        </div>
+        <div class="liquid-glass p-5 rounded-2xl flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute inset-0 dither-pattern opacity-40 pointer-events-none"></div>
+          <div class="relative z-10">
+            <span class="text-xs uppercase tracking-widest text-focus-orange font-bold">Pixel</span>
+            <h4 class="font-bold text-slate-100 text-base mt-2 mb-3">Dither Retro-Clocks</h4>
+          </div>
+          <p class="text-slate-300 text-xs leading-relaxed relative z-10">Digital monospace typography displays combined with SVG dot matrices that overlay ticking colons, giving clocks a retro-futuristic, crisp tactile feel.</p>
+        </div>
+        <div class="liquid-glass p-5 rounded-2xl flex flex-col justify-between">
+          <div>
+            <span class="text-xs uppercase tracking-widest text-focus-orange font-bold">Motion</span>
+            <h4 class="font-bold text-slate-100 text-base mt-2 mb-3">Micro-Animations</h4>
+          </div>
+          <p class="text-slate-300 text-xs leading-relaxed">Elements scale up (`scale-102`), lift, and shift coordinates on hover using custom ease-out curves, providing a highly premium, tactile feedback loop.</p>
+        </div>
+      </div>
+      
+      <!-- Interactive Glass Playground -->
+      <div class="mt-6 p-4 rounded-xl border border-dashed border-focus-orange/30 flex items-center justify-between">
+        <span class="text-xs text-slate-400">🔥 Interactive Hover Card:</span>
+        <div class="liquid-glass px-6 py-3 rounded-xl cursor-pointer transition-all duration-300 hover:scale-105 active:scale-95 text-sm font-bold text-white hover:border-focus-orange/40 hover:shadow-lg hover:shadow-focus-orange/10">
+          Hover / Click to feel the micro-interaction
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 5: Core Technical Stack -->
+    <div class="slide flex-col w-full max-w-4xl">
+      <h2 class="text-3xl font-extrabold text-white mb-2 tracking-tight">Technical Architecture</h2>
+      <p class="text-sm text-slate-400 mb-8 border-l-4 border-focus-orange pl-3">A modern, robust stack for latency-free operations</p>
+      
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+        <div class="liquid-glass p-4 rounded-xl text-center">
+          <div class="text-3xl mb-2">⚛️</div>
+          <div class="font-bold text-slate-100 text-sm">Next.js 16</div>
+          <div class="text-[10px] text-slate-400 mt-1">App Router & React 19</div>
+        </div>
+        <div class="liquid-glass p-4 rounded-xl text-center">
+          <div class="text-3xl mb-2">⚡</div>
+          <div class="font-bold text-slate-100 text-sm">Tailwind CSS v4</div>
+          <div class="text-[10px] text-slate-400 mt-1">Tailwind + PostCSS</div>
+        </div>
+        <div class="liquid-glass p-4 rounded-xl text-center">
+          <div class="text-3xl mb-2">💧</div>
+          <div class="font-bold text-slate-100 text-sm">Drizzle ORM</div>
+          <div class="text-[10px] text-slate-400 mt-1">Type-Safe SQL Queries</div>
+        </div>
+        <div class="liquid-glass p-4 rounded-xl text-center">
+          <div class="text-3xl mb-2">🛡️</div>
+          <div class="font-bold text-slate-100 text-sm">Better Auth</div>
+          <div class="text-[10px] text-slate-400 mt-1">Safe Sessions & Login</div>
+        </div>
+      </div>
+      <div class="liquid-glass p-5 rounded-xl text-sm leading-relaxed text-slate-300">
+        <h4 class="font-bold text-white mb-2">Stack Highlights</h4>
+        <p>Using the Next.js App Router allows server components to pre-render layout views while keeping focus logic and timers client-side. PostgreSQL + Drizzle ORM ensures database transactions and streak updates finish in milliseconds. Web Audio API generates acoustic buzzer tones via browser oscillators, removing the need for heavy audio asset files.</p>
+      </div>
+    </div>
+
+    <!-- Slide 6: Database Schema (Drizzle ORM) -->
+    <div class="slide flex-col w-full max-w-4xl">
+      <h2 class="text-3xl font-extrabold text-white mb-2 tracking-tight">Database Schema Design</h2>
+      <p class="text-sm text-slate-400 mb-6 border-l-4 border-focus-orange pl-3">Relational tables mapping focus metrics</p>
+      
+      <div class="liquid-glass rounded-xl overflow-hidden text-xs">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-focus-orange/10 border-b border-focus-orange/20 text-focus-orange uppercase font-bold text-[10px] tracking-wider">
+              <th class="p-3">Table Name</th>
+              <th class="p-3">Key Attributes</th>
+              <th class="p-3">Purpose & Relations</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800/40">
+            <tr>
+              <td class="p-3 font-bold text-slate-200">user / session</td>
+              <td class="p-3 font-mono text-slate-400">id, name, email, token, expiresAt</td>
+              <td class="p-3">Handles user profiles, credential security, and active auth sessions.</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-bold text-slate-200">account / verification</td>
+              <td class="p-3 font-mono text-slate-400">id, providerId, value, expiresAt</td>
+              <td class="p-3">Manages login credentials, third-party tokens, and verify keys.</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-bold text-slate-200">focus_sessions</td>
+              <td class="p-3 font-mono text-slate-400">id, userId, title, duration, completed, date</td>
+              <td class="p-3">Logs each Pomodoro session, matching it to the target task.</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-bold text-slate-200">tasks</td>
+              <td class="p-3 font-mono text-slate-400">id, userId, title, completed, priority, dueDate</td>
+              <td class="p-3">Stores user TODOs. Linked with priority gradient bars.</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-bold text-slate-200">focus_streaks</td>
+              <td class="p-3 font-mono text-slate-400">userId, currentStreak, longestStreak, totalFocusHours</td>
+              <td class="p-3">Tracks gamified streaks and aggregates focus totals for dashboard grids.</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-bold text-slate-200">daily_stats</td>
+              <td class="p-3 font-mono text-slate-400">id, userId, date, focusHours, sessionsCompleted</td>
+              <td class="p-3">Aggregated snapshot used to plot productivity charts on the stats page.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Slide 7: Immersive Simulator -->
+    <div class="slide flex-col w-full max-w-4xl">
+      <h2 class="text-3xl font-extrabold text-white mb-2 tracking-tight">Interactive Flow Simulator</h2>
+      <p class="text-sm text-slate-400 mb-6 border-l-4 border-focus-orange pl-3">Simulate the transitions of the immersive Pomodoro mode</p>
+      
+      <div class="grid md:grid-cols-5 gap-6 items-center">
+        <!-- Interactive Controls -->
+        <div class="md:col-span-2 space-y-4 text-sm">
+          <div class="liquid-glass p-5 rounded-2xl">
+            <h4 class="font-bold text-white mb-2">Simulator Settings</h4>
+            <p class="text-xs text-slate-400 mb-4">Click "Activate Deep Focus" to test how Focus Studio hides navigation bars, locks browser scrolls, and adds glowing canvas particles to block distractions.</p>
+            <button onclick="toggleSimImmersive()" id="sim-btn" class="w-full bg-focus-orange hover:bg-focus-orangeDark text-white py-3 rounded-xl font-bold transition">Activate Deep Focus</button>
+          </div>
+        </div>
+        
+        <!-- Frame Mockup -->
+        <div class="md:col-span-3 h-80 relative rounded-3xl overflow-hidden border border-slate-700 bg-slate-950 flex flex-col justify-between p-6 transition-all duration-500" id="sim-frame">
+          <!-- Background Glow blobs -->
+          <div class="absolute inset-0 pointer-events-none opacity-0 transition-opacity duration-500" id="sim-glows">
+            <div class="absolute top-1/4 left-1/4 w-32 h-32 bg-focus-orange/20 rounded-full blur-2xl animate-pulse"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-40 h-40 bg-indigo-500/25 rounded-full blur-3xl animate-pulse"></div>
+          </div>
+          
+          <!-- Mock Nav bar -->
+          <div class="flex justify-between items-center z-10" id="sim-nav">
+            <span class="text-xs font-bold text-slate-400">⚡ Focus Studio Nav</span>
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          </div>
+          
+          <!-- Clock area -->
+          <div class="text-center py-6 z-10 flex-1 flex flex-col justify-center items-center">
+            <div class="text-5xl font-bold font-mono tracking-tight text-white mb-2" id="sim-timer">25:00</div>
+            <p class="text-[10px] text-slate-400 uppercase tracking-widest" id="sim-status">Timer Ready</p>
+          </div>
+          
+          <!-- Controls -->
+          <div class="flex justify-center gap-4 z-10">
+            <button onclick="triggerAudioAlert()" class="text-xs border border-slate-700 px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:border-slate-500 transition">Test Audio Tone</button>
+            <button onclick="toggleSimStart()" id="sim-start" class="text-xs bg-focus-orange text-white px-4 py-1.5 rounded-lg font-bold transition">Start</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 8: Roadmap & Vision -->
+    <div class="slide flex-col w-full max-w-4xl">
+      <h2 class="text-3xl font-extrabold text-white mb-2 tracking-tight">Product Roadmap</h2>
+      <p class="text-sm text-slate-400 mb-8 border-l-4 border-focus-orange pl-3">Future additions to expand Focus Studio</p>
+      
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="liquid-glass p-6 rounded-2xl">
+          <h3 class="text-lg font-bold text-slate-100 mb-4">Phase 1: Ambience (Q3 2026)</h3>
+          <ul class="text-slate-300 space-y-3 text-sm">
+            <li class="flex items-start gap-2.5">
+              <span class="text-focus-orange mt-0.5">✔</span>
+              <span><strong>Web Audio Mixer:</strong> Integrated rain, wind, and lo-fi tracks mixed directly inside focus timers.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-focus-orange mt-0.5">✔</span>
+              <span><strong>Dynamic SVG Charts:</strong> Interactive analytics panels charting history profiles.</span>
+            </li>
+          </ul>
+        </div>
+        <div class="liquid-glass p-6 rounded-2xl">
+          <h3 class="text-lg font-bold text-slate-100 mb-4">Phase 2: Synergy (Q4 2026)</h3>
+          <ul class="text-slate-300 space-y-3 text-sm">
+            <li class="flex items-start gap-2.5">
+              <span class="text-focus-orange mt-0.5">✔</span>
+              <span><strong>Team Workspaces:</strong> Synchronous focus sessions and active team goals for distributed developers.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-focus-orange mt-0.5">✔</span>
+              <span><strong>Desktop Widget:</strong> Thin native menu-bar countdown application built on Electron/Tauri.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Controls Footer -->
+  <footer class="w-full z-20 px-8 py-5 border-t border-slate-800/40 liquid-glass flex justify-between items-center">
+    <div class="text-xs text-slate-400 font-medium">Use <kbd class="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-700 text-white font-mono text-[10px]">Left</kbd> and <kbd class="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-700 text-white font-mono text-[10px]">Right</kbd> arrow keys to navigate slides</div>
+    <div class="flex gap-3">
+      <button onclick="prevSlide()" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white w-10 h-10 rounded-full flex items-center justify-center transition-all">←</button>
+      <button onclick="nextSlide()" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white w-10 h-10 rounded-full flex items-center justify-center transition-all">→</button>
+    </div>
+  </footer>
+
+  <script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const totalSlides = slides.length;
+    const slideNumberEl = document.getElementById('slide-number');
+    const blob1 = document.getElementById('blob-1');
+    const blob2 = document.getElementById('blob-2');
+
+    // Dynamic blobs color shifts based on slides
+    const blobPositions = [
+      { top: '-20%', left: '-20%', color: 'rgba(242, 101, 34, 0.1)' }, // Title
+      { top: '30%', left: '70%', color: 'rgba(239, 68, 68, 0.15)' },  // Problem
+      { top: '60%', left: '20%', color: 'rgba(99, 102, 241, 0.08)' }, // Vision
+      { top: '-10%', left: '40%', color: 'rgba(245, 158, 11, 0.1)' }, // Design
+      { top: '20%', left: '80%', color: 'rgba(59, 130, 246, 0.08)' }, // Tech
+      { top: '50%', left: '30%', color: 'rgba(16, 185, 129, 0.08)' }, // Schema
+      { top: '-20%', left: '60%', color: 'rgba(242, 101, 34, 0.18)' }, // Simulator
+      { top: '40%', left: '10%', color: 'rgba(168, 85, 247, 0.08)' }  // Roadmap
+    ];
+
+    function showSlide(index) {
+      slides[currentSlide].classList.remove('active');
+      currentSlide = (index + totalSlides) % totalSlides;
+      slides[currentSlide].classList.add('active');
+      slideNumberEl.innerText = `Slide ${currentSlide + 1} / ${totalSlides}`;
+
+      // Update background blobs
+      const pos = blobPositions[currentSlide] || blobPositions[0];
+      blob1.style.top = pos.top;
+      blob1.style.left = pos.left;
+      blob1.style.backgroundColor = pos.color;
+    }
+
+    function nextSlide() {
+      showSlide(currentSlide + 1);
+    }
+
+    function prevSlide() {
+      showSlide(currentSlide - 1);
+    }
+
+    // Keyboard navigation
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        nextSlide();
+      } else if (e.key === 'ArrowLeft') {
+        prevSlide();
+      }
+    });
+
+    // Interactive Flow Simulator scripts
+    let isImmersive = false;
+    let timerInterval = null;
+    let simTime = 1500;
+    let isSimRunning = false;
+
+    function toggleSimImmersive() {
+      isImmersive = !isImmersive;
+      const simFrame = document.getElementById('sim-frame');
+      const simBtn = document.getElementById('sim-btn');
+      const simNav = document.getElementById('sim-nav');
+      const simGlows = document.getElementById('sim-glows');
+
+      if (isImmersive) {
+        simFrame.style.backgroundColor = '#020617';
+        simFrame.style.borderColor = '#f26522';
+        simBtn.innerText = 'Exit Deep Focus';
+        simBtn.style.backgroundColor = '#64748b';
+        simNav.style.opacity = '0';
+        simGlows.style.opacity = '1';
+      } else {
+        simFrame.style.backgroundColor = '#090d16';
+        simFrame.style.borderColor = '#334155';
+        simBtn.innerText = 'Activate Deep Focus';
+        simBtn.style.backgroundColor = '#f26522';
+        simNav.style.opacity = '1';
+        simGlows.style.opacity = '0';
+      }
+    }
+
+    function toggleSimStart() {
+      const startBtn = document.getElementById('sim-start');
+      const statusText = document.getElementById('sim-status');
+      isSimRunning = !isSimRunning;
+
+      if (isSimRunning) {
+        startBtn.innerText = 'Pause';
+        statusText.innerText = 'Focus Active';
+        statusText.style.color = '#fb923c';
+        
+        timerInterval = setInterval(() => {
+          if (simTime > 0) {
+            simTime--;
+            updateSimTimerDisplay();
+          } else {
+            clearInterval(timerInterval);
+            triggerAudioAlert();
+            resetSimTimer();
+          }
+        }, 1000);
+      } else {
+        clearInterval(timerInterval);
+        startBtn.innerText = 'Start';
+        statusText.innerText = 'Timer Paused';
+        statusText.style.color = '#94a3b8';
+      }
+    }
+
+    function updateSimTimerDisplay() {
+      const timerEl = document.getElementById('sim-timer');
+      const mins = Math.floor(simTime / 60);
+      const secs = simTime % 60;
+      timerEl.innerText = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function resetSimTimer() {
+      simTime = 1500;
+      isSimRunning = false;
+      updateSimTimerDisplay();
+      document.getElementById('sim-start').innerText = 'Start';
+      document.getElementById('sim-status').innerText = 'Timer Ready';
+      document.getElementById('sim-status').style.color = '#94a3b8';
+    }
+
+    // Audio Alert synthesized via browser Web Audio API oscillator
+    function triggerAudioAlert() {
+      try {
+        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        const oscillator = audioContext.createOscillator();
+        const gainNode = audioContext.createGain();
+
+        oscillator.connect(gainNode);
+        gainNode.connect(audioContext.destination);
+
+        oscillator.frequency.value = 650;
+        oscillator.type = 'sine';
+        gainNode.gain.setValueAtTime(0.2, audioContext.currentTime);
+        gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.6);
+
+        oscillator.start(audioContext.currentTime);
+        oscillator.stop(audioContext.currentTime + 0.6);
+      } catch (e) {
+        console.error('Audio Context initialization failed: ', e);
+      }
+    }
+  </script>
+</body>
+</html>

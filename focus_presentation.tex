@@ -1,0 +1,180 @@
+\documentclass[aspectratio=169, 10pt]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage{booktabs}
+\usepackage{colortbl}
+\usepackage{tikz}
+\usepackage{multicol}
+
+% Theme Selection
+\usetheme{Madrid}
+\usecolortheme{default}
+
+% Color Definitions - Focus Studio Theme (Slate, Warm Orange/Amber, Charcoal)
+\definecolor{focusorange}{HTML}{F26522}    % Focus Orange Accent
+\definecolor{focusamber}{HTML}{F59E0B}     % Warm Amber
+\definecolor{focusdark}{HTML}{0B0F19}      % Immersive Dark Charcoal
+\definecolor{focuslight}{HTML}{FFF7ED}     % Soft Warm Tint
+\definecolor{focusgray}{HTML}{F3F4F6}      % Card Gray
+
+% Beamer Color Overrides
+\setbeamercolor{palette primary}{bg=focusorange,fg=white}
+\setbeamercolor{palette secondary}{bg=focusorange!85!black,fg=white}
+\setbeamercolor{palette tertiary}{bg=focusorange!70!black,fg=white}
+\setbeamercolor{palette quaternary}{bg=focusdark,fg=white}
+\setbeamercolor{titlelike}{parent=palette primary}
+\setbeamercolor{structure}{fg=focusorange}
+\setbeamercolor{item}{fg=focusorange}
+
+% Block Colors
+\setbeamercolor{block title}{bg=focusorange,fg=white}
+\setbeamercolor{block body}{bg=focuslight,fg=focusdark}
+\setbeamercolor{block title example}{bg=focusdark,fg=white}
+\setbeamercolor{block body example}{bg=focusgray,fg=focusdark}
+
+\setbeamertemplate{navigation symbols}{} % Remove navigation symbols
+\setbeamertemplate{footline}[frame number]
+
+% Title Slide Info
+\title[Focus Studio]{\textbf{Focus Studio: Deep Work Workspace}}
+\subtitle{Eliminating cognitive friction to unlock flow state}
+\author{Engineering \& UX Team}
+\date{\today}
+\titlegraphic{\color{focusorange}\Huge\textbf{Focus Studio}}
+
+\begin{document}
+
+% Slide 1: Title
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% Slide 2: Problem Statement
+\begin{frame}{The Distraction Epidemic}
+  \begin{block}{Cognitive Fragmentation}
+    Modern professionals face constant notifications, multitasking overhead, and visual noise that fragment attention span and delay deep work.
+  \end{block}
+  \begin{block}{Workflow Friction}
+    Switching between disconnected applications (tasks, calendars, timers, analytics) breaks focus and causes productivity leaks.
+  \end{block}
+  \begin{block}{The Solution}
+    A premium, immersive workspace that combines active task tracking, structured focus timers, and personal analytics into a single cohesive UI.
+  \end{block}
+\end{frame}
+
+% Slide 3: Product Vision & Architecture
+\begin{frame}{Product Vision: Focus Studio}
+  \begin{columns}
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Core Mission}
+        Eliminate friction and optimize the transition into "flow state." Built for developers, designers, and digital professionals.
+      \end{block}
+      \begin{block}{Value Proposition}
+        Combines a task planner, high-performance Pomodoro timer, streak targets, and session analytics in a beautiful glassmorphic wrapper.
+      \end{block}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Key Core Modules}
+        \begin{itemize}
+          \item \textbf{Dashboard:} Real-time clocks, overview stats, and navigation.
+          \item \textbf{Focus Area:} Immersive fullscreen timer, Web Audio synthesizers, glowing backdrops.
+          \item \textbf{Tasks \& Stats:} Priority targets, completion rates, weekly analytics.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% Slide 4: UX & Design System
+\begin{frame}{UX Design System: Liquid Glass}
+  \begin{columns}
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Liquid Glass Aesthetics}
+        \begin{itemize}
+          \item \textbf{Translucency:} Backdrop blurs combined with light borders for premium glass panels.
+          \item \textbf{Ambience:} Soft, pulsing neon-orange and indigo blur blobs in the background.
+          \item \textbf{Dither Retro-Clocks:} Live GMT London clock featuring monospace font and custom pixel-dot overlays.
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Immersive Micro-Interactions}
+        \begin{itemize}
+          \item Hover effects with smooth scaling and shadow elevations.
+          \item Immersive timer mode removes sidebar tabs and body scrollbars to create a distraction-free environment.
+          \item Dynamic page greetings adjusted based on the current hour.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% Slide 5: Core Technical Stack
+\begin{frame}{Technical Architecture}
+  \begin{columns}
+    \begin{column}{0.45\textwidth}
+      \begin{block}{Frontend & Styling}
+        \begin{itemize}
+          \item \textbf{Framework:} Next.js 16 (App Router) \& React 19.
+          \item \textbf{Styling:} Tailwind CSS v4 with PostCSS.
+          \item \textbf{Icons:} Lucide React.
+          \item \textbf{Audio Synth:} Dynamic browser Web Audio API oscillator (no heavy static assets).
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.55\textwidth}
+      \begin{block}{Backend, Auth & Database}
+        \begin{itemize}
+          \item \textbf{ORM:} Drizzle ORM (type-safe queries).
+          \item \textbf{Database:} PostgreSQL with PG driver.
+          \item \textbf{Authentication:} Better Auth (credential provider, user profiles, session tables).
+          \item \textbf{Runtime:} Bun (fast install and local script executions).
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% Slide 6: Database Schema (Drizzle ORM)
+\begin{frame}{Database Schema Overview}
+  \centering
+  \small
+  \begin{tabular}{p{2.8cm} p{5.2cm} p{4.2cm}}
+    \hline
+    \textbf{Table Name} & \textbf{Key Fields} & \textbf{Relationship / Purpose} \\ \hline
+    \textbf{user / session} & id, email, name, expiresAt, token & Auth & Session tracking \\
+    \textbf{account / verification} & accountId, providerId, value, expiresAt & OAuth & verification tokens \\
+    \textbf{focus\_sessions} & id, userId, title, duration, completed & Logs Pomodoro history \\
+    \textbf{tasks} & id, userId, title, completed, priority & Manages user TODO logs \\
+    \textbf{focus\_streaks} & userId, currentStreak, longestStreak, totalHours & Streak and time records \\
+    \textbf{daily\_stats} & userId, date, focusHours, sessionsCompleted & Analytics datasets \\ \hline
+  \end{tabular}
+\end{frame}
+
+% Slide 7: Immersive Timer Flow
+\begin{frame}{Immersive Flow Timer State Diagram}
+  \centering
+  \small
+  \begin{block}{Focus Timer Cycle}
+    Start Focus Session $\rightarrow$ Select Duration (15, 25, 45, 60m) $\rightarrow$ Toggle Deep Focus Mode \\
+    $\downarrow$ \\
+    Enter Fullscreen (Scroll locked, Sidebar Hidden, Pulsing Blur Activated) \\
+    $\downarrow$ \\
+    Active Focus Countdown (SVG Progress updates) $\rightarrow$ Pause / Resume / End Controls \\
+    $\downarrow$ \\
+    Timer Expiry $\rightarrow$ Trigger Web Audio Oscillator (800Hz sine wave) $\rightarrow$ Update Stats & Streak
+  \end{block}
+\end{frame}
+
+% Slide 8: Future Roadmap
+\begin{frame}{Roadmap & Future Enhancements}
+  \begin{block}{Near-Term Features}
+    \begin{itemize}
+      \item \textbf{Ambient Sound Mixer:} Built-in rain, white noise, and lo-fi audio tracks.
+      \item \textbf{Interactive Analytics Charts:} Live SVG charts replacing mock weekly data.
+      \item \textbf{Team Workspace:} Shared focal targets and synchronous focus sessions for developers.
+      \item \textbf{Deeper Settings:} Extended notification and snooze customization.
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+\end{document}

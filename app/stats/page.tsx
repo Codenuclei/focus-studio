@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { authClient } from '@/lib/auth-client'
 import { Navigation } from '@/components/navigation'
+import { useTheme } from '@/components/theme-provider'
 import {
   Clock, Flame, TrendingUp, Zap,
   Target, Calendar, Award, BarChart3,
@@ -17,6 +18,10 @@ const MOCK_WEEK = [1.5, 3.2, 2.0, 0, 4.5, 1.0, 2.8]
 
 export default function Stats() {
   const router = useRouter()
+  const { accentColor } = useTheme()
+  const activeColor = accentColor || '#f26522'
+  const accentGradient = `linear-gradient(135deg, ${activeColor} 0%, ${activeColor}dd 100%)`
+
   const [stats, setStats] = useState<any>(null)
   const [loading, setLoading] = useState(true)
 
@@ -32,6 +37,16 @@ export default function Stats() {
     }
     init()
   }, [router])
+
+  const exportJSON = () => {
+    const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(stats || {}, null, 2))
+    const downloadAnchor = document.createElement('a')
+    downloadAnchor.setAttribute("href", dataStr)
+    downloadAnchor.setAttribute("download", `focus_studio_stats_${new Date().toISOString().split('T')[0]}.json`)
+    document.body.appendChild(downloadAnchor)
+    downloadAnchor.click()
+    downloadAnchor.remove()
+  }
 
   if (loading) return null
 
@@ -57,7 +72,8 @@ export default function Stats() {
             <p className="text-sm text-gray-500 mt-1">Your productivity at a glance</p>
           </div>
           <button
-            className="inline-flex items-center gap-2 liquid-glass hover:bg-white/80 rounded-2xl px-5 py-3 text-sm font-bold text-gray-600 transition-all duration-200 min-h-[44px]"
+            onClick={exportJSON}
+            className="inline-flex items-center gap-2 liquid-glass hover:bg-white/80 rounded-2xl px-5 py-3 text-sm font-bold text-gray-600 transition-all duration-200 min-h-[44px] cursor-pointer"
           >
             <Download className="w-4 h-4" aria-hidden="true" />
             Export JSON

@@ -2,6 +2,7 @@ import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
 import GlobalShader from '@/components/global-shader'
+import { ThemeProvider } from '@/components/theme-provider'
 
 export const metadata: Metadata = {
   title: 'Focus - Deep Work Sessions',
@@ -41,25 +42,26 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="bg-[#EFEFEF]" suppressHydrationWarning>
-      <body className="antialiased bg-[#EFEFEF] min-h-screen relative overflow-x-hidden" style={{ margin: 0, padding: 0 }}>
-        {/* Global Animated Shader Background */}
-        <div 
-          className="fixed inset-0 z-0 pointer-events-none w-full h-full"
-          style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, zIndex: 0 }}
-        >
-          <GlobalShader />
-        </div>
-        
-        {/* Main Content Container */}
-        <div 
-          className="relative z-10 min-h-screen w-full"
-          style={{ position: 'relative', zIndex: 10, minHeight: '100vh', display: 'block' }}
-        >
-          {children}
-        </div>
-        {process.env.NODE_ENV === 'production' && <Analytics />}
+      <body className="antialiased bg-[#EFEFEF] dark:bg-[#0f0f12] text-gray-900 dark:text-gray-100 min-h-screen relative overflow-x-hidden" style={{ margin: 0, padding: 0 }}>
+        <ThemeProvider>
+          {/* Global Animated Shader Background */}
+          <div 
+            className="fixed inset-0 z-0 pointer-events-none w-full h-full"
+            style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, zIndex: 0 }}
+          >
+            <GlobalShader />
+          </div>
+          
+          {/* Main Content Container */}
+          <div 
+            className="relative z-10 min-h-screen w-full"
+            style={{ position: 'relative', zIndex: 10, minHeight: '100vh', display: 'block' }}
+          >
+            {children}
+          </div>
+          {process.env.NODE_ENV === 'production' && <Analytics />}
+        </ThemeProvider>
       </body>
     </html>
   )
 }
-

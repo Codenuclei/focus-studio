@@ -15,13 +15,14 @@ async function getUserId() {
 
 export async function PATCH(
   request: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const userId = await getUserId()
+    const { id } = await params
     const { completed, title, description, priority } = await request.json()
 
-    const taskId = parseInt(params.id)
+    const taskId = parseInt(id)
 
     const updated = await db
       .update(tasks)
@@ -49,11 +50,12 @@ export async function PATCH(
 
 export async function DELETE(
   request: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const userId = await getUserId()
-    const taskId = parseInt(params.id)
+    const { id } = await params
+    const taskId = parseInt(id)
 
     const deleted = await db
       .delete(tasks)

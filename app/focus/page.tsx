@@ -5,17 +5,43 @@ import { useRouter } from 'next/navigation'
 import { authClient } from '@/lib/auth-client'
 import { Pause, Play, RotateCcw, Home, Volume2, VolumeX } from 'lucide-react'
 import { Navigation } from '@/components/navigation'
+import { useTheme } from '@/components/theme-provider'
 
 export default function FocusSession() {
   const router = useRouter()
+  const { accentColor } = useTheme()
+  const activeColor = accentColor || '#f26522'
+  const accentGradient = `linear-gradient(135deg, ${activeColor} 0%, ${activeColor}dd 100%)`
+
   const [duration, setDuration] = useState(25)
   const [isRunning, setIsRunning] = useState(false)
   const [timeLeft, setTimeLeft] = useState(1500)
-  const [session, setSession] = useState(null)
+  const [session, setSession] = useState<any>(null)
   const [soundEnabled, setSoundEnabled] = useState(true)
   const [deepFocus, setDeepFocus] = useState(false)
   const [sessionStarted, setSessionStarted] = useState(false)
-  const intervalRef = useRef(null)
+  const [showAutoBreakModal, setShowAutoBreakModal] = useState(false)
+  const [userSettings, setUserSettings] = useState<any>(null)
+  const intervalRef = useRef<any>(null)
+
+  useEffect(() => {
+    const savedSettings = localStorage.getItem('focus_studio_settings')
+    if (savedSettings) {
+      try {
+        const parsed = JSON.parse(savedSettings)
+        setUserSettings(parsed)
+        if (parsed.defaultDuration) {
+          setDuration(parsed.defaultDuration)
+          setTimeLeft(parsed.defaultDuration * 60)
+        }
+        if (parsed.soundEnabled !== undefined) {
+          setSoundEnabled(parsed.soundEnabled)
+        }
+      } catch (e) {
+        console.error(e)
+      }
+    }
+  }, [])
 
   useEffect(() => {
     const checkSession = async () => {
@@ -29,6 +55,18 @@ export default function FocusSession() {
     checkSession()
   }, [router])
 
+  const saveCompletedSession = async () => {
+    try {
+      await fetch('/api/stats', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title: 'Focus Session', duration }),
+      })
+    } catch (e) {
+      console.error('Failed to log completed session:', e)
+    }
+  }
+
   useEffect(() => {
     if (isRunning && timeLeft > 0) {
       intervalRef.current = setInterval(() => {
@@ -36,22 +74,27 @@ export default function FocusSession() {
       }, 1000)
     } else if (timeLeft === 0 && isRunning) {
       setIsRunning(false)
-      if (soundEnabled) playSound()
+      const isSoundMuted = userSettings?.dndMode || !soundEnabled || userSettings?.notificationMode === 'silent' || userSettings?.notificationMode === 'none'
+      if (!isSoundMuted) playSound()
       setSessionStarted(false)
+      saveCompletedSession()
+      if (userSettings?.autoBreak) {
+        setShowAutoBreakModal(true)
+      }
     }
     return () => {
       if (intervalRef.current) clearInterval(intervalRef.current)
     }
-  }, [isRunning, timeLeft, soundEnabled])
+  }, [isRunning, timeLeft, soundEnabled, duration, userSettings])
 
-  const formatTime = (seconds) => {
+  const formatTime = (seconds: number) => {
     const mins = Math.floor(seconds / 60)
     const secs = seconds % 60
     return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`
   }
 
   const playSound = () => {
-    const audioContext = new (window.AudioContext || window.webkitAudioContext)()
+    const audioContext = new (window.AudioContext || (window as any).webkitAudioContext)()
     const oscillator = audioContext.createOscillator()
     const gainNode = audioContext.createGain()
 
@@ -168,10 +211,10 @@ export default function FocusSession() {
   // Normal Session View
   return (
     <div 
-      className="min-h-screen bg-transparent text-gray-900 selection:bg-gray-900 selection:text-white"
+      className="min-h-screen bg-transparent text-gray-900 dark:text-white selection:bg-gray-900 selection:text-white"
       style={{ display: 'block', minHeight: '100vh' }}
     >
-      <Navigation />
+      {!userSettings?.focusMode && <Navigation />}
 
       <main className="md:pl-64 md:pr-4 pt-4 pb-28 md:pb-4 w-full">
         {/* Header Card */}
